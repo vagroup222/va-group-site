@@ -244,6 +244,89 @@ footer .lockup { font-size: 18px; }
 @media (hover: hover) { .fab a:hover .tip, .fab a:focus-visible .tip { opacity: 1; } }
 @media (max-width: 480px) { .fab { gap: 10px; } .fab a { width: 54px; height: 54px; } .fab svg { width: 24px; height: 24px; } }
 footer { padding-bottom: calc(32px + var(--fab-h, 0px)); }
+/* ===== VA Group · Content Studio section — all styles scoped to .vcs ===== */
+
+.vcs{--bone:var(--bg);--sage:var(--card);--coral:var(--accent);--coral-dk:#C4553A;--teal:var(--brand);--teal-2:var(--brand-2);--slate:var(--muted);
+  background:var(--bone);color:var(--ink);font-family:var(--font-body);padding:96px 24px;line-height:1.55}
+.vcs *{box-sizing:border-box}
+.vcs-wrap{max-width:var(--wrap);margin:0 auto}
+.vcs-head{max-width:760px}
+.vcs-eyebrow{display:inline-block;background:var(--coral);color:var(--on-accent);font:500 13px/1 var(--font-body);letter-spacing:.08em;text-transform:uppercase;padding:9px 14px;border-radius:999px}
+.vcs h2{font:600 clamp(34px,4.6vw,56px)/1.08 var(--font-display);color:var(--teal);margin:20px 0 18px;letter-spacing:-.01em}
+.vcs h2 em{font-style:normal;position:relative;white-space:nowrap}
+.vcs h2 em::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8'%3E%3Cpath d='M2 5c20-5 30 3 50 0s35-5 66-1' fill='none' stroke='%23E8795A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.vcs-lead{font-size:19px;color:var(--ink);margin:0;max-width:640px}
+.vcs-lead b{font-weight:500}
+
+.vcs-grid{display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:72px;align-items:center;margin-top:56px}
+
+/* ---- phone with the Telegram chat ---- */
+.vcs-phone{position:relative;background:#111;border-radius:46px;padding:12px;box-shadow:0 30px 60px -20px rgba(30,91,91,.35),0 0 0 1px rgba(0,0,0,.06)}
+.vcs-screen{border-radius:36px;overflow:hidden;background:#DCE6DF;display:flex;flex-direction:column;height:760px}
+.vcs-tg-top{background:#fff;display:flex;align-items:center;gap:12px;padding:30px 16px 12px;border-bottom:1px solid #e6e6e6}
+.vcs-tg-back{color:#2AABEE;font-size:22px;line-height:1}
+.vcs-tg-ava{width:38px;height:38px;border-radius:50%;background:#1E5B5B;color:#F8F4EE;display:grid;place-items:center;font:600 14px var(--font-display)}
+.vcs-tg-name{font:500 15px/1.2 var(--font-body);color:#000}
+.vcs-tg-sub{font-size:12px;color:#8a8a8a}
+.vcs-tg-body{flex:1;overflow:hidden;padding:12px 10px 14px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;
+  background-color:#DCE6DF;background-image:radial-gradient(rgba(30,91,91,.08) 1px,transparent 1px);background-size:14px 14px}
+.vcs-day{align-self:center;background:rgba(30,91,91,.35);color:#fff;font-size:11.5px;padding:3px 10px;border-radius:999px;margin:2px 0 4px}
+.vcs-msg{max-width:88%;background:#fff;border-radius:14px 14px 14px 4px;box-shadow:0 1px 1px rgba(0,0,0,.08);font-size:13px;line-height:1.42;color:#111}
+.vcs-photo{padding:3px}
+.vcs-photo img{display:block;width:100%;border-radius:11px 11px 11px 2px}
+.vcs-album{position:relative}
+.vcs-album span{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.45);color:#fff;font-size:11px;padding:2px 7px;border-radius:999px}
+.vcs-text{padding:8px 11px 6px}
+.vcs-text b{font-weight:500}
+.vcs-meta{display:block;text-align:right;font-size:10.5px;color:#9aa;margin-top:2px}
+.vcs-kb{max-width:88%;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:-2px}
+.vcs-kb span{background:rgba(30,91,91,.42);color:#fff;font:500 12.5px/1 var(--font-body);text-align:center;padding:10px 4px;border-radius:9px}
+.vcs-kb .vcs-wide{grid-column:1/-1}
+.vcs-kb .vcs-hl{background:#1E5B5B;box-shadow:0 0 0 2px var(--coral)}
+.vcs-tg-input{background:#fff;padding:10px 14px 22px;display:flex;align-items:center;gap:10px;border-top:1px solid #e6e6e6;color:#9a9a9a;font-size:14px}
+.vcs-tg-input i{flex:1;font-style:normal;background:#f1f1f1;border-radius:999px;padding:8px 14px}
+
+.vcs-tap{position:absolute;right:-22px;bottom:150px;background:var(--coral);color:var(--on-accent);font:500 13px/1.2 var(--font-body);padding:10px 14px;border-radius:14px;box-shadow:0 10px 24px -8px rgba(196,85,58,.6);transform:rotate(3deg)}
+
+/* ---- steps ---- */
+.vcs-steps{list-style:none;margin:0;padding:0;display:grid;gap:26px;counter-reset:s}
+.vcs-steps li{display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:start}
+.vcs-steps li::before{counter-increment:s;content:counter(s);width:52px;height:52px;border-radius:16px;background:var(--sage);color:var(--teal);display:grid;place-items:center;font:600 22px var(--font-display)}
+.vcs-steps li:nth-child(3)::before{background:var(--coral);color:var(--on-accent)}
+.vcs-steps h3{font:600 21px/1.25 var(--font-display);color:var(--teal);margin:4px 0 6px}
+.vcs-steps p{margin:0;color:var(--slate);font-size:16px}
+
+.vcs-platforms{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 0}
+.vcs-platforms span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--ink)}
+.vcs-platforms span small{color:var(--slate);font-size:12px}
+
+/* ---- what you get ---- */
+.vcs-get{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:80px}
+.vcs-card{background:var(--surface);border-radius:20px;padding:24px 22px;border:1px solid rgba(30,91,91,.08)}
+.vcs-card .vcs-ico{font-size:26px;line-height:1}
+.vcs-card h4{font:600 17px/1.3 var(--font-display);color:var(--teal);margin:14px 0 6px}
+.vcs-card p{margin:0;font-size:14.5px;color:var(--slate)}
+
+/* ---- demo CTA ---- */
+.vcs-cta{margin-top:56px;background:var(--band);color:var(--band-ink);border-radius:28px;padding:44px 48px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+.vcs-cta h3{font:600 clamp(24px,2.6vw,32px)/1.2 var(--font-display);margin:0 0 10px;color:var(--band-ink)}
+.vcs-cta p{margin:0;color:var(--band-muted);font-size:16.5px;max-width:620px}
+.vcs-btn{display:inline-block;background:var(--coral);color:var(--on-accent);text-decoration:none;font:500 17px/1 var(--font-body);padding:18px 28px;border-radius:999px;white-space:nowrap}
+.vcs-btn:hover{background:var(--accent-hover)}
+.vcs-note{font-size:12.5px;color:var(--slate);margin-top:18px}
+
+@media (max-width:980px){
+  .vcs-grid{grid-template-columns:1fr;gap:48px}
+  .vcs-phone{max-width:380px;margin:0 auto}
+  .vcs-get{grid-template-columns:1fr 1fr}
+  .vcs-cta{grid-template-columns:1fr;padding:36px 28px}
+}
+@media (max-width:560px){
+  .vcs{padding:64px 18px}
+  .vcs-get{grid-template-columns:1fr}
+  .vcs-tap{right:-6px;bottom:auto;top:150px}
+  .vcs-screen{height:700px}
+}
 </style>
 </head>
 <body>
@@ -266,6 +349,7 @@ footer { padding-bottom: calc(32px + var(--fab-h, 0px)); }
       <a href="#benefit">Benefits</a>
       <a href="#services">Services</a>
       <a href="#packages">Packages</a>
+      <a href="#content-studio">Content Studio</a>
       <a href="#team">Team</a>
     </nav>
     <a class="btn btn-primary js-book" href="#contact">Book a consultation</a>
@@ -429,6 +513,94 @@ footer { padding-bottom: calc(32px + var(--fab-h, 0px)); }
       </div>
     </div>
   </section>
+
+  <!-- ===================== VA GROUP · CONTENT STUDIO SECTION ===================== -->
+  <section class="vcs" id="content-studio" aria-labelledby="vcs-title">
+    <div class="vcs-wrap">
+
+      <div class="vcs-head">
+        <span class="vcs-eyebrow">New · Content Studio</span>
+        <h2 id="vcs-title">Your social media, <em>handled</em>.<br>You just tap ✅ in Telegram.</h2>
+        <p class="vcs-lead">We plan a month of posts for your business, write them in your voice, design them in your brand colours
+          and publish them on schedule. <b>Every post comes to your own Telegram bot first</b> — nothing goes live without your OK.</p>
+      </div>
+
+      <div class="vcs-grid">
+
+        <!-- Telegram mock-up: real buttons and real VA Group posts from our studio -->
+        <div class="vcs-phone" role="img" aria-label="A Telegram chat with the VA Group content bot: a post preview with Approve, Reject, Edit text and Rewrite buttons, and an approved post below it.">
+          <div class="vcs-screen" aria-hidden="true">
+            <div class="vcs-tg-top">
+              <span class="vcs-tg-back">‹</span>
+              <span class="vcs-tg-ava">VA</span>
+              <div><div class="vcs-tg-name">VA Group · Content</div><div class="vcs-tg-sub">bot</div></div>
+            </div>
+            <div class="vcs-tg-body">
+              <div class="vcs-msg vcs-photo" style="max-width:52%"><img loading="lazy" src="img/post-the-number.jpg" alt=""></div>
+              <div class="vcs-msg vcs-text">
+                <b>VA Group</b> · 📸 Instagram · #45<br>
+                🗓 Mon 25 Jan, 18:00 · The number
+                <span class="vcs-meta">10:41</span>
+              </div>
+              <div class="vcs-kb"><span class="vcs-wide">✅ Approved by Anastasiia</span></div>
+
+              <span class="vcs-day">Today</span>
+              <div class="vcs-msg vcs-photo vcs-album" style="max-width:64%"><img loading="lazy" src="img/post-week-audit.jpg" alt=""><span>1 / 7</span></div>
+              <div class="vcs-msg vcs-text">
+                <b>VA Group</b> · 📸 Instagram · #3<br>
+                🗓 Fri 01 Jan, 18:00 · Tip or checklist<br><br>
+                <b>Your first week back: find 5 hours to hand over.</b><br>
+                Not a resolutions list. This takes 15 minutes with a pen and last week's calendar…
+                <span class="vcs-meta">10:42</span>
+              </div>
+              <div class="vcs-kb">
+                <span class="vcs-hl">✅ Approve</span><span>❌ Reject</span>
+                <span>✏️ Edit text</span><span>🔁 Rewrite</span>
+              </div>
+            </div>
+            <div class="vcs-tg-input"><span>📎</span><i>Message</i><span>🎤</span></div>
+          </div>
+          <div class="vcs-tap" aria-hidden="true">One tap —<br>it's scheduled</div>
+        </div>
+
+        <div>
+          <ol class="vcs-steps">
+            <li><div><h3>We plan your month</h3>
+              <p>A content plan built around your services, your clients and the season: tips, behind the scenes, numbers, offers.</p></div></li>
+            <li><div><h3>We write and design every post</h3>
+              <p>Captions in your tone of voice and on-brand cards in your colours and fonts, made for each platform.</p></div></li>
+            <li><div><h3>You approve in Telegram</h3>
+              <p>Each post arrives in your own branded bot. Approve, reject, edit the text or ask for a rewrite, in one tap.</p></div></li>
+            <li><div><h3>We publish on schedule</h3>
+              <p>Approved posts go out automatically, at the right time, on every channel. You see it all on a live dashboard.</p></div></li>
+          </ol>
+          <div class="vcs-platforms" aria-label="Platforms">
+            <span>Instagram</span><span>Instagram Stories</span><span>Threads</span><span>Facebook</span>
+            <span>Telegram channel</span><span>LinkedIn <small>· ready to post</small></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="vcs-get">
+        <div class="vcs-card"><div class="vcs-ico">🗓</div><h4>A full month, planned</h4><p>No more “what do I post today?”. The whole month is ready before it starts.</p></div>
+        <div class="vcs-card"><div class="vcs-ico">🤖</div><h4>Your own bot</h4><p>A Telegram bot with your business name. Only you and your team see the posts.</p></div>
+        <div class="vcs-card"><div class="vcs-ico">🎨</div><h4>On brand, every time</h4><p>Your colours, fonts and voice on every card and caption, across all channels.</p></div>
+        <div class="vcs-card"><div class="vcs-ico">🙋‍♀️</div><h4>A real assistant behind it</h4><p>Your VA Group assistant checks the plan, handles changes and keeps everything on time.</p></div>
+      </div>
+
+      <div class="vcs-cta">
+        <div>
+          <h3>See your own posts before we even talk.</h3>
+          <p>Book a free 30-minute call. Before it, we set up a demo bot for your business with a week of posts made for you —
+            so on the call you're looking at your content, not a sales pitch.</p>
+        </div>
+        <a class="vcs-btn js-book" href="https://calendly.com/vagroup-inquiries/30min" target="_blank" rel="noopener">Book a free call →</a>
+      </div>
+      <p class="vcs-note">The posts shown are VA Group's own content, made and published with our Content Studio.</p>
+
+    </div>
+  </section>
+  <!-- =================== /VA GROUP · CONTENT STUDIO SECTION =================== -->
 
   <!-- 6. Next step -->
   <section class="band section cta" id="contact" aria-labelledby="contact-title">
