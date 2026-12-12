@@ -12,11 +12,11 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F8F4EE">
-<meta name="site-version" content="2026-12-12.2">
+<meta name="site-version" content="2026-12-12.3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 106 100'%3E%3Cpath d='M16.6 22.8 L34.8 70.4 Q40 84 45.2 70.4 L60.8 29.6 Q66 16 71.2 29.6 L89.4 77.2' fill='none' stroke='%231E5B5B' stroke-width='13' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='66' cy='62' r='6.3' fill='%23E8795A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Rubik:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Rubik:wght@400;500;600&display=swap">
 <style>
 /* VA Group landing, redesign 2026-12.
    Kind: service. Deal: nav-split, footer-columns (footer-visit re-dealt: no street address),
@@ -273,7 +273,8 @@ main > section > .wrap, footer.closing > .wrap { flex: 1; display: flex; flex-di
 .pkg ul { margin: 0; padding: 20px 0 0; list-style: none; display: grid; gap: 10px; border-top: 1px solid var(--line); flex: 1; align-content: start; }
 .pkg li { padding-left: 26px; position: relative; font-size: 16px; line-height: 1.45; }
 .pkg li::before { content: ""; position: absolute; left: 2px; top: .38em; width: 12px; height: 7px; border-left: 2px solid var(--brand); border-bottom: 2px solid var(--brand); transform: rotate(-45deg); }
-.pkg li.new { font-weight: 500; }
+.pkg li.new { font-weight: 600; color: var(--brand); }
+.pkg li.new::before { left: 0; top: .2em; width: 16px; height: 16px; border: 0; border-radius: 50%; transform: none; background: var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='%23F8F4EE' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
 .pkgs + .small { margin-top: 24px; }
 @media (hover: hover) and (pointer: fine) { .pkg:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -18px rgba(30, 91, 91, .35); } .pkg--pop:hover { box-shadow: 0 0 0 1px var(--brand), 0 14px 30px -18px rgba(30, 91, 91, .35); } }
 @media (max-width: 1023px) { .pkgs { grid-template-columns: 1fr; max-width: 560px; } }
@@ -511,7 +512,7 @@ main > section > .wrap, footer.closing > .wrap { flex: 1; display: flex; flex-di
           <ul><li>Admin</li><li>Email</li><li>Research</li><li>Calendar and documents</li><li>Social media support</li><li class="new">CRM</li><li class="new">Client and customer communication</li><li class="new">AI automation</li></ul>
         </article>
       </div>
-      <p class="small">£25 an hour. No VAT charged. Pay monthly, no long-term contract. Items in bold are new in that package.</p>
+      <p class="small">£25 an hour. No VAT charged. Pay monthly, no long-term contract. Items in bold teal are new in that package.</p>
     </div>
   </section>
 
