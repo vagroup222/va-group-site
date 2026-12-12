@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F8F4EE">
-<meta name="site-version" content="2026-12-12.3">
+<meta name="site-version" content="2026-12-12.4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 106 100'%3E%3Cpath d='M16.6 22.8 L34.8 70.4 Q40 84 45.2 70.4 L60.8 29.6 Q66 16 71.2 29.6 L89.4 77.2' fill='none' stroke='%231E5B5B' stroke-width='13' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='66' cy='62' r='6.3' fill='%23E8795A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -542,6 +542,7 @@ main > section > .wrap, footer.closing > .wrap { flex: 1; display: flex; flex-di
           <li id="c-telegram"></li>
           <li id="c-email"></li>
           <li id="c-instagram"></li>
+          <li id="c-linkedin"></li>
         </ul>
       </div>
       <div class="foot__col">
@@ -560,6 +561,7 @@ main > section > .wrap, footer.closing > .wrap { flex: 1; display: flex; flex-di
 <ul class="fab" id="fab" aria-label="Contact VA Group">
   <li id="fab-telegram" hidden><a href="#book" aria-label="Message VA Group on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10.5 13.5"/><path d="M21 3l-6.5 18-4-7.5L3 9.5z"/></svg><span class="tip">Telegram</span></a></li>
   <li id="fab-instagram" hidden><a href="#book" aria-label="VA Group on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg><span class="tip">Instagram</span></a></li>
+  <li id="fab-linkedin" hidden><a href="#book" aria-label="VA Group on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6V16"/></svg><span class="tip">LinkedIn</span></a></li>
   <li id="fab-email" hidden><a href="#book" aria-label="Email VA Group"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M4 7.5l8 5.5 8-5.5"/></svg><span class="tip">Email</span></a></li>
 </ul>
 
@@ -569,7 +571,8 @@ const CONTACTS = {
   calendly: "https://calendly.com/vagroup-inquiries/30min",
   telegram: "",   // username without @ (e.g. "vagroup") or number with country code
   email: "vagroup.inquiries@gmail.com",
-  instagram: "vagro.up"
+  instagram: "vagro.up",
+  linkedin: "https://www.linkedin.com/company/vagroup-london/"    // full address of the LinkedIn page, e.g. "https://www.linkedin.com/company/..."
 };
 
 (function () {
@@ -595,6 +598,9 @@ const CONTACTS = {
     const h = CONTACTS.instagram.replace(/^@/, "");
     const a = document.createElement("a"); a.href = "https://www.instagram.com/" + h + "/"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Instagram @" + h; q("#c-instagram").appendChild(a);
   } else q("#c-instagram").hidden = true;
+  if (CONTACTS.linkedin) {
+    const a = document.createElement("a"); a.href = CONTACTS.linkedin; a.target = "_blank"; a.rel = "noopener"; a.textContent = "LinkedIn"; q("#c-linkedin").appendChild(a);
+  } else q("#c-linkedin").hidden = true;
 
   // Floating contact buttons
   const fab = (id, href, tip, external) => {
@@ -606,6 +612,8 @@ const CONTACTS = {
   if (CONTACTS.telegram) { const t = tgLink(CONTACTS.telegram.trim().replace(/^@/, "")); fab("telegram", t.href, t.text, true); }
   if (CONTACTS.email) fab("email", "mailto:" + CONTACTS.email + "?subject=" + encodeURIComponent("Enquiry from the VA Group website"), CONTACTS.email, false);
   if (CONTACTS.instagram) { const h = CONTACTS.instagram.replace(/^@/, ""); fab("instagram", "https://www.instagram.com/" + h + "/", "@" + h, true); }
+
+  if (CONTACTS.linkedin) fab("linkedin", CONTACTS.linkedin, "LinkedIn", true);
 
   // On a phone the floating contacts wait until the hero's facts have scrolled away, so they never cover them
   const facts = q(".facts");
